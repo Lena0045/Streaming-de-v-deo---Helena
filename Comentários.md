@@ -1,260 +1,104 @@
-# Devolutiva formativa — B4 da SA
 
-**Estudante:** Helena Gonçalves Cordeiro  
-**Turma:** Rio Negrinho — Manhã  
-**Unidade Curricular:** Programação de Aplicativos  
-**Projeto:** Meu Streaming — Sistema de Streaming de Vídeo  
-**Atividade:** Banco de dados e operações CRUD  
-**Referência da revisão:** 03/12/2026  
-**Commit analisado:** `a758d8ad`  
-**Arquivos analisados:** `interface/app.py`, `interface/index.html` e diretório `banco_de_dados/`
+# Devolutiva – Atividade 04 | Produto Final
 
-## O que você já conseguiu desenvolver
+**Aluna:** Helena Gonçalves Cordeiro  
+**Projeto:** Meu Streaming – Sistema de Streaming de Vídeo  
+**Colega responsável pela avaliação em dupla:** Yohana
 
-Helena, a nova versão do seu projeto apresenta uma evolução significativa em relação à entrega anterior.
+## Evolução do projeto
 
-Na última avaliação, a interface já apresentava formulários e componentes destinados ao gerenciamento de vídeos. Entretanto, ainda era necessário demonstrar a integração dessas funcionalidades com o Python.
+Helena, ao analisar a versão final do Meu Streaming, percebe-se uma evolução importante na estrutura do aplicativo, principalmente na integração entre a interface, o servidor Python e o banco de dados.
 
-Nesta entrega, você disponibilizou um servidor HTTP desenvolvido em Python, utilizando SQLite para armazenar as informações dos vídeos e o sistema de arquivos para manter o conteúdo audiovisual.
+O projeto não se limita à reprodução de vídeos. A aplicação também permite cadastrar, consultar, editar, substituir e excluir arquivos, mantendo suas informações armazenadas no SQLite.
 
-Essa abordagem permite separar os metadados do vídeo, como nome, descrição e tamanho, do próprio arquivo MP4.
+Um aspecto particularmente interessante é o cuidado com a substituição dos vídeos. O arquivo anterior somente é removido depois que o novo arquivo foi recebido e validado, reduzindo o risco de perda das informações.
 
-Pontos positivos identificados:
+A documentação também merece destaque por apresentar detalhadamente as funcionalidades, tecnologias, limitações e características do sistema.
 
-- Utilização do SQLite como mecanismo de persistência.
-- Criação automática da tabela `videos`.
-- Implementação das quatro operações CRUD.
-- Utilização de consultas SQL parametrizadas.
-- Desenvolvimento de funções específicas para cada operação.
-- Integração entre formulários HTML e servidor Python.
-- Utilização de transações com COMMIT e ROLLBACK.
-- Tratamento de exceções relacionadas ao banco de dados.
-- Validação dos arquivos MP4.
-- Utilização de UUID para identificar os arquivos armazenados.
-- Controle de operações simultâneas.
-- Limpeza de arquivos temporários e órfãos.
-- Utilização de comentários e docstrings para documentar o código.
+## Pontos positivos
 
-A utilização de um servidor HTTP da biblioteca padrão do Python, em vez do Flask, é válida para os objetivos desta atividade.
+- Integração efetiva entre HTML, Python e SQLite.
+- Implementação completa das quatro operações CRUD.
+- Validação da estrutura interna dos arquivos MP4.
+- Utilização de transações para preservar a integridade das informações.
+- Tratamento de exceções relacionadas ao banco de dados e ao armazenamento.
+- Processamento de arquivos grandes em blocos.
+- Suporte a HTTP Range, permitindo avançar e retroceder na reprodução.
+- Interface visual responsiva e coerente com a proposta.
+- Confirmação antes da exclusão de vídeos.
+- Utilização de mensagens de sucesso e erro.
+- Documentação detalhada das funcionalidades.
+- Atualização do arquivo .gitignore após a avaliação em dupla.
 
-## Comparação com a devolutiva anterior
+## Pontos que precisam ser aprimorados
 
-### 1. Implementação do código Python — ATENDIDO
+### Testes unitários
 
-Na avaliação anterior, a estrutura da interface estava disponível, mas o código necessário para processar suas funcionalidades ainda não havia sido demonstrado adequadamente.
+Apesar da quantidade de validações implementadas, não foram identificados testes unitários no repositório.
 
-A nova versão apresenta o arquivo `interface/app.py`, responsável pelo servidor, banco de dados, gerenciamento dos arquivos e processamento das solicitações.
+Considerando a estrutura do Meu Streaming, seria possível implementar testes para verificar:
 
-### 2. Integração entre interface e Python — ATENDIDO NO CÓDIGO
+- Cadastro de um vídeo válido.
+- Rejeição de arquivos que não sejam MP4.
+- Rejeição de arquivos incompletos ou corrompidos.
+- Atualização do nome e da descrição.
+- Substituição de vídeos sem perda do arquivo anterior em caso de erro.
+- Exclusão do vídeo e do respectivo registro no banco.
+- Persistência das informações após reiniciar a aplicação.
+- Interpretação dos intervalos de reprodução HTTP Range.
 
-Os formulários HTML utilizam as seguintes rotas:
+É importante registrar os resultados obtidos, demonstrando que cada funcionalidade se comporta conforme o esperado.
 
-- `/adicionar`
-- `/editar`
-- `/substituir`
-- `/excluir`
+### Organização dos arquivos
 
-Essas operações estão associadas às funcionalidades implementadas no servidor Python.
+Conforme observado pela Yohana, o CSS continua incorporado diretamente ao index.html, apesar da existência de um arquivo style.css.
 
-### 3. Persistência das informações — ATENDIDO
+Separar a estrutura HTML da estilização CSS facilitaria futuras alterações e contribuiria para a manutenção do projeto.
 
-O sistema utiliza o banco `meu_streaming.db`, criado automaticamente no diretório `dados`.
+Também seria interessante dividir o servidor Python em módulos específicos para gerenciamento do banco, validação de arquivos, armazenamento e atendimento das requisições HTTP.
 
-As informações cadastradas deixam de depender exclusivamente da execução da aplicação.
+### Banco de dados
 
-### 4. Implementação das operações CRUD — ATENDIDO
+O banco SQLite está corretamente implementado dentro do código Python.
 
-Foram identificadas as seguintes funções:
+Entretanto, os arquivos estrutura.sql e crud.sql permanecem vazios, apesar de serem destinados à documentação da estrutura e das operações realizadas no banco.
 
-| Operação | Função |
-|---|---|
-| Create | `cadastrar_video()` |
-| Read | `obter_video()` |
-| Update | `editar_video()` |
-| Update | `substituir_video()` |
-| Delete | `excluir_video()` |
+Atualmente, o sistema foi desenvolvido para permitir apenas um vídeo cadastrado por vez.
 
-Essas funções representam as quatro operações fundamentais trabalhadas na atividade.
+Embora essa característica esteja documentada, a possibilidade de armazenar vários vídeos seria uma evolução interessante, aproximando o aplicativo de uma plataforma de streaming convencional.
 
-## Aspectos técnicos que merecem destaque
+### Controle de versão
 
-### 5. Separação entre banco de dados e arquivos
+A atualização do arquivo .gitignore foi uma resposta adequada à sugestão apresentada pela Yohana.
 
-O sistema não armazena diretamente todo o conteúdo do vídeo dentro do SQLite.
+Entretanto, os vídeos anteriormente enviados continuam presentes no repositório.
 
-O banco mantém informações como:
+É necessário compreender que o Git não deixa automaticamente de rastrear arquivos que já foram versionados após sua inclusão no .gitignore.
 
-- Identificador.
-- Nome.
-- Descrição.
-- Data de cadastro.
-- Nome do arquivo armazenado.
-- Nome original.
-- Tamanho.
-- Formato.
+### Documentação
 
-O arquivo MP4 permanece em um diretório específico.
+O README apresenta uma documentação bastante completa, sendo um dos pontos fortes do projeto.
 
-Essa estratégia evita que arquivos de grandes dimensões precisem ser armazenados diretamente dentro do banco.
+Entretanto, algumas instruções ainda fazem referência ao arquivo meu_streaming.py, enquanto a versão atual utiliza interface/app.py.
 
-### 6. Tratamento de transações
+Essas informações precisam ser atualizadas para que qualquer pessoa consiga executar o projeto seguindo apenas a documentação.
 
-A função `transacao()` utiliza os comandos:
+## Avaliação em dupla
 
-    BEGIN IMMEDIATE
-    COMMIT
-    ROLLBACK
+A avaliação realizada pela Yohana foi pertinente e apresentou observações relacionadas à experiência do usuário, à organização dos arquivos e à evolução das funcionalidades.
 
-Esse recurso permite controlar alterações no banco e desfazer operações quando ocorre uma falha.
+Foi possível identificar que algumas recomendações foram consideradas, especialmente aquelas relacionadas ao controle de versão e à organização do armazenamento.
 
-Um exemplo interessante está na função `substituir_video()`.
+Outras sugestões permanecem pendentes, como a separação do CSS, o acompanhamento do progresso de envio e a possibilidade de cadastrar vários vídeos.
 
-O sistema procura salvar o novo vídeo, atualizar o registro no banco e somente depois remover o arquivo anterior.
+Essas melhorias podem contribuir significativamente para a evolução futura do Meu Streaming.
 
-Caso a atualização do banco falhe, o novo arquivo é removido e o vídeo anterior é preservado.
+## Considerações finais
 
-Essa organização demonstra preocupação com a consistência das informações.
+O Meu Streaming demonstra uma boa aplicação dos conhecimentos de programação, integração com banco de dados, tratamento de exceções e desenvolvimento de interfaces.
 
-### 7. Controle de operações simultâneas
+A aplicação possui uma estrutura técnica interessante, especialmente no gerenciamento dos arquivos de vídeo e na preocupação com a integridade das informações.
 
-O código utiliza:
+Nesta etapa, o principal ponto de melhoria está na implementação de testes automatizados e na apresentação de evidências que comprovem a qualidade e a estabilidade do aplicativo.
 
-    LOCK = threading.Lock()
-
-Esse recurso procura impedir que duas operações de alteração sejam executadas simultaneamente sobre o mesmo registro e arquivo.
-
-Na apresentação final, procure explicar por que esse controle é importante quando o servidor consegue atender mais de uma solicitação ao mesmo tempo.
-
-## O que precisa ser corrigido
-
-### 8. Corrigir as instruções de execução
-
-A documentação inicial do código apresenta o comando:
-
-    python meu_streaming.py
-
-Entretanto, o arquivo publicado no repositório possui o nome `app.py`.
-
-**Como melhorar:** atualizar as instruções para corresponder ao arquivo existente.
-
-Executando a partir da raiz do repositório:
-
-    python interface/app.py
-
-No macOS, caso necessário:
-
-    python3 interface/app.py
-
-Depois, acessar:
-
-    http://127.0.0.1:8000
-
-O README também deve apresentar essas instruções.
-
-### 9. Documentar a estrutura SQL
-
-Os arquivos `banco_de_dados/estrutura.sql` e `banco_de_dados/crud.sql` permanecem vazios.
-
-Isso não significa que o banco de dados não foi implementado, pois os comandos SQL estão presentes no Python.
-
-Entretanto, seria interessante disponibilizar nesses arquivos exemplos da estrutura utilizada e das operações realizadas.
-
-Dessa forma, outro desenvolvedor poderá compreender o modelo do banco sem precisar localizar todos os comandos dentro do servidor.
-
-### 10. Compreender a limitação de um único vídeo
-
-A tabela possui a seguinte restrição:
-
-    id INTEGER PRIMARY KEY CHECK (id = 1)
-
-Essa definição permite armazenar apenas um registro de vídeo.
-
-A restrição é coerente caso o objetivo seja disponibilizar um único vídeo por vez.
-
-Entretanto, um sistema de streaming com catálogo precisaria permitir diferentes identificadores.
-
-Caso deseje ampliar o projeto futuramente, considere:
-
-- Utilizar identificadores automáticos.
-- Permitir o cadastro de vários vídeos.
-- Criar uma página de catálogo.
-- Consultar vídeos individualmente.
-- Editar ou excluir registros pelo identificador.
-
-Não é necessário implementar essas funcionalidades adicionais para atender aos requisitos básicos da B4.
-
-### 11. Organizar os arquivos do projeto
-
-O servidor possui mais de 800 linhas, reunindo diferentes responsabilidades.
-
-Entre elas:
-
-- Configuração do servidor.
-- Banco de dados.
-- Validação dos arquivos.
-- Processamento de uploads.
-- Renderização da interface.
-- Reprodução de vídeo.
-- Tratamento de erros.
-
-Uma possível organização futura seria:
-
-    interface/
-        app.py
-        database.py
-        armazenamento.py
-        validacoes.py
-        index.html
-        dados/
-
-A separação deve ser realizada gradualmente, preservando as funcionalidades existentes.
-
-### 12. Evitar publicar arquivos de vídeo desnecessários
-
-O repositório contém arquivos MP4 em diferentes diretórios.
-
-Verifique quais arquivos são necessários para demonstrar o funcionamento do projeto.
-
-Utilize o `.gitignore` para evitar publicar bancos locais, arquivos temporários e vídeos gerados durante a utilização da aplicação, quando não forem necessários para a demonstração.
-
-## Testes recomendados
-
-| Teste | Resultado esperado |
-|---|---|
-| Executar o servidor com banco vazio | O SQLite e a tabela são criados automaticamente |
-| Cadastrar um vídeo MP4 válido | O arquivo e seus metadados são armazenados |
-| Consultar o vídeo cadastrado | As informações aparecem na interface |
-| Alterar nome e descrição | O registro recebe os novos valores |
-| Reiniciar o servidor | O vídeo e seus dados continuam disponíveis |
-| Enviar arquivo inválido | O sistema rejeita o arquivo |
-| Substituir o vídeo | O novo arquivo é registrado corretamente |
-| Simular falha durante a substituição | O vídeo anterior permanece preservado |
-| Excluir o vídeo | O registro e o arquivo correspondente são removidos |
-| Tentar cadastrar dois vídeos | A restrição de um único vídeo é respeitada |
-| Tentar duas alterações simultâneas | O sistema mantém a consistência dos dados |
-
-## Prioridades para a entrega final
-
-- [ ] Corrigir as instruções de execução.
-- [ ] Documentar a estrutura do banco de dados.
-- [ ] Demonstrar as quatro operações CRUD.
-- [ ] Verificar a persistência após reiniciar o servidor.
-- [ ] Testar a substituição e exclusão dos vídeos.
-- [ ] Revisar os arquivos publicados no GitHub.
-- [ ] Explicar o funcionamento das transações.
-- [ ] Explicar o controle de operações simultâneas.
-- [ ] Demonstrar compreensão das principais funções utilizadas.
-
-## Mensagem final
-
-Helena, a nova entrega representa uma evolução importante em relação às versões anteriores do Meu Streaming.
-
-O projeto deixou de apresentar apenas os componentes visuais e passou a possuir uma implementação responsável pelo armazenamento, gerenciamento e reprodução dos vídeos.
-
-A utilização de transações, validações de arquivos e mecanismos de controle de operações simultâneas apresenta conceitos que ultrapassam os requisitos fundamentais desta atividade.
-
-Na apresentação final, procure demonstrar que compreende esses recursos e consegue explicar as decisões adotadas no código.
-
-Explique principalmente como o Python utiliza o SQLite para armazenar as informações dos vídeos e como o sistema mantém a relação entre os registros do banco e os arquivos armazenados no computador.
-
-Priorize a demonstração das funcionalidades existentes, a documentação e os testes, sem ampliar desnecessariamente o escopo do projeto.
+Continue aprimorando o projeto, buscando manter a organização do código e garantindo que as novas funcionalidades sejam acompanhadas de testes e documentação atualizada.
