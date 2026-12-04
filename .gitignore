@@ -1,14 +1,30 @@
-# Arquivos e configurações locais
+# ---- Dados gerados pelo Meu Streaming (banco, vídeos enviados e temporários) ----
+dados/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.part
+
+# Vídeos nunca devem ir para o repositório (arquivos grandes e de uso pessoal)
+*.mp4
+
+# ---- Python ----
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- Ambientes virtuais ----
 .venv/
 venv/
-.env
-.env.*
-!.env.example
-.vscode/
+env/
+
+# ---- Editores e sistema operacional ----
 .idea/
+.vscode/
 .DS_Store
 Thumbs.db
-*.sqlite3
-*.db

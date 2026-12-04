@@ -4,12 +4,15 @@
 Meu Streaming - servidor web local em Python puro (somente biblioteca padrao)
 com banco de dados SQLite criado automaticamente.
 
-Como usar:
-    1. Coloque este arquivo e o index.html na MESMA pasta.
-    2. Execute:  python meu_streaming.py
-    3. Abra no navegador:  http://127.0.0.1:8000
+Como usar (a partir da RAIZ do projeto):
+    python interface/app.py
+Depois abra no navegador:  http://127.0.0.1:8000
 
-Tudo que o programa grava fica na pasta "dados", criada ao lado deste arquivo:
+Estrutura esperada:
+    interface/app.py      -> este arquivo
+    interface/index.html  -> modelo da pagina (deve ficar ao lado do app.py)
+
+Tudo que o programa grava fica na pasta "dados", criada na raiz do projeto:
     dados/meu_streaming.db   -> banco SQLite
     dados/videos/            -> o video cadastrado
     dados/tmp/               -> envios em andamento (limpa sozinha)
@@ -39,8 +42,9 @@ HOST = os.environ.get("MEU_STREAMING_HOST", "127.0.0.1")
 PORT = int(os.environ.get("MEU_STREAMING_PORT", "8000"))
 MAX_UPLOAD_BYTES = int(os.environ.get("MEU_STREAMING_MAX_MB", "10240")) * 1024 * 1024  # 10 GB
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "dados")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))   # pasta interface/
+RAIZ_DIR = os.path.dirname(BASE_DIR)                    # raiz do projeto
+DATA_DIR = os.path.join(RAIZ_DIR, "dados")
 VIDEOS_DIR = os.path.join(DATA_DIR, "videos")
 TMP_DIR = os.path.join(DATA_DIR, "tmp")
 DB_PATH = os.path.join(DATA_DIR, "meu_streaming.db")
@@ -194,6 +198,7 @@ def validar_mp4(caminho):
 
 # ----------------------------------------------------------------------------
 # Banco de dados SQLite
+# (a mesma estrutura esta documentada em banco_de_dados/estrutura.sql)
 # ----------------------------------------------------------------------------
 @contextmanager
 def conexao():
@@ -271,7 +276,11 @@ def cadastrar_video(nome, descricao, caminho_tmp, nome_original, tamanho):
                     (nome, descricao, datetime.now().isoformat(timespec="seconds"), arquivo, nome_original, tamanho))
         except sqlite3.IntegrityError:
             remover_arquivo(destino)
-            raise ErroApp("ja_existe")
+            # So informa "ja_existe" se isso for mesmo a causa; outras violacoes de
+            # restricao (CHECK/NOT NULL) seguem como erro de banco, sem mensagem enganosa.
+            if obter_video():
+                raise ErroApp("ja_existe")
+            raise
         except BaseException:
             remover_arquivo(destino)
             raise
@@ -633,7 +642,7 @@ class Handler(BaseHTTPRequestHandler):
             corpo = montar_pagina(q.get("m", [""])[0], q.get("e", [""])[0])
         except OSError as e:
             log("Não foi possível ler %s: %s" % (TEMPLATE_PATH, e))
-            return self._texto(500, "index.html não encontrado ao lado do meu_streaming.py.", head)
+            return self._texto(500, "index.html não encontrado ao lado do app.py.", head)
         csp = ("default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; "
                "form-action 'self'; base-uri 'none'; frame-ancestors 'none'")
         self._enviar(200, corpo, "text/html; charset=utf-8",
@@ -825,7 +834,7 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     if not os.path.isfile(TEMPLATE_PATH):
         print("ERRO: index.html não encontrado em %s" % BASE_DIR)
-        print("Coloque o index.html na mesma pasta do meu_streaming.py.")
+        print("Coloque o index.html na mesma pasta do app.py (interface/).")
         sys.exit(1)
     try:
         iniciar_armazenamento()
